@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Orçamentos & Recibos - Produtora Mídias Brasil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Fonte para assinatura eletrônica -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="page-shell">
+      <header>
+        <div class="brand">
+          <div class="brand-logo"></div>
+          <div>
+            <div class="brand-text-main">Mídias Brasil</div>
+            <div class="brand-text-sub">Produtora de vídeos comercial e audiovisual</div>
+          </div>
+        </div>
+        <h1>Painel de Orçamentos & Recibos</h1>
+        <p class="subtitle">
+          Preencha os dados do orçamento e do comprovante de pagamento. Ao finalizar, gere uma tela pronta para impressão ou envio ao cliente.
+        </p>
+      </header>
+
+      <section class="layout" id="forms-section">
+        <!-- Orçamento -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="section-label">Etapa 1</div>
+              <div class="card-title">
+                Orçamento
+                <span class="pill-status" id="status-orcamento">Em edição</span>
+              </div>
+            </div>
+            <div class="card-pill">Produtora Mídias Brasil</div>
+          </div>
+
+          <form id="form-orcamento">
+            <div class="field">
+              <label for="empresa">Nome da empresa</label>
+              <input class="input" id="empresa" name="empresa" type="text" placeholder="Ex.: Loja Exemplo LTDA" required>
+            </div>
+
+            <div class="field">
+              <label for="tema">Tema da promoção</label>
+              <input class="input" id="tema" name="tema" type="text" placeholder="Ex.: Liquidação de Inverno" required>
+            </div>
+
+            <div class="field">
+              <label for="tempoVT">Tempo médio do VT</label>
+              <input class="input" id="tempoVT" name="tempoVT" type="text" placeholder="Ex.: 30 segundos" required>
+            </div>
+
+            <div class="field">
+              <label for="modeloProducao">Modelo da produção</label>
+              <input class="input" id="modeloProducao" name="modeloProducao" type="text" placeholder="Ex.: VT institucional, promocional, redes sociais..." required>
+            </div>
+
+            <div class="field">
+              <label for="estiloProducao">Estilo da produção</label>
+              <textarea class="textarea" id="estiloProducao" name="estiloProducao" placeholder="Ex.: Dinâmico, com cortes rápidos, trilha animada, etc." required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="locutor">Locutor escolhido</label>
+              <input class="input" id="locutor" name="locutor" type="text" placeholder="Nome do locutor ou 'A definir'" required>
+            </div>
+
+            <div class="field">
+              <label for="tempoEntrega">Tempo de entrega</label>
+              <input class="input" id="tempoEntrega" name="tempoEntrega" type="text" placeholder="Ex.: 3 dias úteis" required>
+              <div class="hint">Este valor será utilizado automaticamente no comprovante de pagamento.</div>
+            </div>
+
+            <div class="field">
+              <label for="valorVT">Valor do VT</label>
+              <input class="input" id="valorVT" name="valorVT" type="text" placeholder="Ex.: R$ 1.200,00" required>
+              <div class="hint">Digite o valor já negociado com o cliente.</div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-secondary" id="limpar-orcamento">Limpar</button>
+              <button type="button" class="btn btn-primary" id="concluir-orcamento">
+                Concluir orçamento
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Comprovante de Pagamento -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="section-label">Etapa 2</div>
+              <div class="card-title">
+                Comprovante de Pagamento
+                <span class="pill-status inactive" id="status-recibo">Aguardando</span>
+              </div>
+            </div>
+            <div class="card-pill">Produtora Mídias Brasil</div>
+          </div>
+
+          <form id="form-recibo">
+            <div class="field">
+              <label for="numRecibo">N° do Recibo</label>
+              <input class="input" id="numRecibo" name="numRecibo" type="text" readonly placeholder="Gerado automaticamente ao finalizar">
+              <div class="hint">Gerado automaticamente com base na data e horário do preenchimento.</div>
+            </div>
+
+            <div class="field">
+              <label for="empresaSolicitante">Empresa solicitante</label>
+              <input class="input" id="empresaSolicitante" name="empresaSolicitante" type="text" placeholder="Ex.: Mesmo nome da empresa do orçamento" required>
+            </div>
+
+            <div class="field">
+              <label for="cpfCnpj">CPF/CNPJ</label>
+              <input class="input" id="cpfCnpj" name="cpfCnpj" type="text" placeholder="Ex.: 00.000.000/0000-00" required>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label>Proprietário</label>
+              <input class="input" type="text" value="Dhossefer Ramos dos Santos" readonly>
+            </div>
+
+            <div class="field">
+              <label>CPF do proprietário</label>
+              <input class="input" type="text" value="008.962.161-10" readonly>
+            </div>
+
+            <div class="field">
+              <label for="tempoEntregaRecibo">Tempo de entrega</label>
+              <input class="input" id="tempoEntregaRecibo" name="tempoEntregaRecibo" type="text" readonly placeholder="Preenchido automaticamente pelo orçamento">
+            </div>
+
+            <div class="field">
+              <label for="valorPago">Valor pago</label>
+              <input class="input" id="valorPago" name="valorPago" type="text" readonly placeholder="Preenchido automaticamente pelo orçamento">
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-secondary" id="limpar-recibo">Limpar</button>
+              <button type="button" class="btn btn-primary" id="gerar-documentos">
+                Gerar documentos
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Resultados -->
+      <section class="results-wrapper" id="results-wrapper">
+        <!-- Orçamento gerado -->
+        <article class="doc-card" id="doc-orcamento">
+          <header class="doc-header">
+            <div>
+              <div class="doc-title">Orçamento de Produção de VT</div>
+              <div class="doc-section-title">Detalhes do projeto</div>
+            </div>
+            <div class="doc-brand">
+              <span>Produtora Mídias Brasil</span>
+              <span style="font-size:0.72rem;">Vídeos comercial e audiovisual</span>
+            </div>
+          </header>
+
+          <section>
+            <div class="doc-row">
+              <div class="doc-label">Nome da empresa</div>
+              <div class="doc-value" id="out-empresa"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Tema da promoção</div>
+              <div class="doc-value" id="out-tema"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Tempo médio do VT</div>
+              <div class="doc-value" id="out-tempoVT"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Modelo da produção</div>
+              <div class="doc-value" id="out-modeloProducao"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Estilo da produção</div>
+              <div class="doc-value" id="out-estiloProducao"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Locutor escolhido</div>
+              <div class="doc-value" id="out-locutor"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Tempo de entrega</div>
+              <div class="doc-value" id="out-tempoEntrega"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Valor do VT</div>
+              <div class="doc-value" id="out-valorVT"></div>
+            </div>
+          </section>
+
+          <footer class="doc-footer">
+            <strong>Observação:</strong> Este orçamento poderá sofrer alterações mediante novas solicitações ou ajustes de escopo por parte do cliente.
+          </footer>
+        </article>
+
+        <!-- Recibo gerado -->
+        <article class="doc-card" id="doc-recibo">
+          <header class="doc-header">
+            <div>
+              <div class="doc-title">Comprovante de Pagamento</div>
+              <div class="doc-section-title">Recibo e confirmação</div>
+            </div>
+            <div class="doc-brand">
+              <span>Produtora Mídias Brasil</span>
+              <span id="out-dataRecibo" style="font-size:0.72rem;"></span>
+            </div>
+          </header>
+
+          <section>
+            <div class="doc-row">
+              <div class="doc-label">N° do Recibo</div>
+              <div class="doc-value" id="out-numRecibo"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Empresa solicitante</div>
+              <div class="doc-value" id="out-empresaSolicitante"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">CPF/CNPJ</div>
+              <div class="doc-value" id="out-cpfCnpj"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Proprietário</div>
+              <div class="doc-value">Dhossefer Ramos dos Santos</div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">CPF do proprietário</div>
+              <div class="doc-value">008.962.161-10</div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Tempo de entrega</div>
+              <div class="doc-value" id="out-tempoEntregaRecibo"></div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-label">Valor pago</div>
+              <div class="doc-value" id="out-valorPago"></div>
+            </div>
+          </section>
+
+          <footer class="doc-footer">
+            <p>
+              <strong>Observações:</strong> Esse documento é válido como recibo e garantia da solicitação dos serviços
+              pela empresa solicitante conforme informações inseridas acima. O recibo perderá a validade após o cliente
+              receber o material, conforme solicitado.
+            </p>
+
+            <div class="signature-block">
+              <div class="signature-line"></div>
+              <div class="signature-name">Dhossefer Ramos dos Santos</div>
+              <div class="signature-id">CPF: 008.962.161-10 &nbsp;&middot;&nbsp; Assinatura eletrônica - Mídias Brasil</div>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <div class="results-actions" id="results-actions" style="display:none;">
+        <button type="button" class="btn btn-secondary" id="voltar-editar">
+          Voltar para edição
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-imprimir">
+          Imprimir / Salvar em PDF
+        </button>
+      </div>
+
+      <footer>
+        Mídias Brasil - Produtora de vídeos comercial e audiovisual. Sistema interno para geração de orçamentos e comprovantes.
+      </footer>
+    </div>
+  </main>
+
+  <!-- Script externo -->
+  <script src="script.js"></script>
+</body>
+</html>
